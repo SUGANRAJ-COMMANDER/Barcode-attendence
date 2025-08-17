@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student QR Attendance</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Html5Qrcode and QRCode.js from CDN -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.7/html5-qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+</head>
+<body>
+
+  <div class="container">
+    <h1>📚 Student QR Attendance System</h1>
+
+    <!-- Scan Controls -->
+    <div class="scanner-controls">
+      <button class="btn primary" onclick="startScan()">Start Scan</button>
+      <button class="btn danger" onclick="stopScan()" id="cancelBtn" style="display: none;">Cancel</button>
+    </div>
+
+    <!-- Scanner View -->
+    <div id="scanner" style="display: none;"></div>
+    <p id="scan-result" class="status">Click "Start Scan" to begin</p>
+
+    <!-- Attendance Log Table -->
+<h2>📋 Attendance Log</h2>
+<table id="attendance-table">
+  <thead>
+    <tr>
+      <th>Student ID</th>
+      <th>Name</th>
+      <th>Course</th>
+      <th>Time</th>
+      <th>Action</th> <!-- NEW column -->
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+
+    <hr>
+
+    <!-- Add New Student Manually -->
+    <h2>➕ Add New Student</h2>
+    <div class="form-group">
+      <input type="text" id="new-student-id" placeholder="Enter Student ID">
+      <input type="text" id="new-student-name" placeholder="Enter Name">
+      <input type="text" id="new-student-course" placeholder="Enter Course">
+      <button class="btn success" onclick="addNewStudentManually()">Add & Generate QR</button>
+    </div>
+    <canvas id="qrcode"></canvas>
+
+    <!-- New Student Modal (from Scan) -->
+    <div id="newStudentModal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <h3>New Student Detected</h3>
+        <p>ID: <span id="newId"></span></p>
+        <input type="text" id="newName" placeholder="Enter Name">
+        <input type="text" id="newCourse" placeholder="Enter Course">
+        <button class="btn success" onclick="saveNewStudent()">Save Student</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
